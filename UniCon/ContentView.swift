@@ -8,12 +8,14 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var selectedConversion = "Temperature"
+    @State private var selectedConversion = "Length"
     @State private var userInput = 0
-    
+    @State private var selectedInputUnit = "m"
     @FocusState private var userInputIsFocused: Bool
     
     let availableConversion = ["Temperature", "Length", "Time", "Volume"]
+    let lengthUnits = ["m", "km", "feet", "yards", "miles"]
+    
     var body: some View {
         NavigationStack {
             Form {
@@ -26,9 +28,29 @@ struct ContentView: View {
                     .pickerStyle(.wheel)
                 }
                 
-                TextField("Input Value", value: $userInput, format: .number)
-                    .keyboardType(.decimalPad)
-                    .focused($userInputIsFocused)
+                Section("Input") {
+                    TextField("Input Value", value: $userInput, format: .number)
+                        .keyboardType(.decimalPad)
+                        .focused($userInputIsFocused)
+                    
+                    Picker("Choose Input Conversion Unit", selection: $selectedInputUnit) {
+                        ForEach(lengthUnits, id: \.self) {
+                            Text($0)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                }
+                
+                Section("Output") {
+                    Picker("Choose Output Conversion Unit", selection: $selectedInputUnit) {
+                        ForEach(lengthUnits, id: \.self) {
+                            Text($0)
+                        }
+                    }
+                    .pickerStyle(.segmented)
+                    
+                    Text(userInput, format: .number)
+                }
             }
             .navigationTitle("UniCon")
             .toolbar {
