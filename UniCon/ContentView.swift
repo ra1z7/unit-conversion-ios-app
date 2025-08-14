@@ -11,10 +11,67 @@ struct ContentView: View {
     let availableConversion = ["Temperature", "Length", "Time", "Volume"]
     @State private var selectedConversionType = "Length"
     
-    @State private var userInput = 0
-    @State private var selectedInputUnit = "m"
-    @State private var selectedOutputUnit = "km"
-    var output: Int {
+    @State private var userInput = 0.0
+    @State private var selectedInputUnit = ""
+    @State private var selectedOutputUnit = ""
+    var output: Double {
+        switch selectedConversionType {
+        case "Temperature":
+            convertTemperature(userInput, from: selectedInputUnit, to: selectedOutputUnit)
+        case "Length":
+            convertLength(userInput, from: selectedInputUnit, to: selectedOutputUnit)
+        case "Time":
+            convertTime(userInput, from: selectedInputUnit, to: selectedOutputUnit)
+        case "Volume":
+            convertVolume(userInput, from: selectedInputUnit, to: selectedOutputUnit)
+        default:
+            0
+        }
+    }
+    
+    func convertLength(_ inputValue: Double, from inputUnit: String, to outputUnit: String) -> Double {
+        var inputInMeter = 0.0
+        
+        switch inputUnit {
+        case "m":
+            inputInMeter = inputValue
+        case "km":
+            inputInMeter = inputValue * 1000
+        case "feet":
+            inputInMeter = inputValue / 3.281
+        case "yards":
+            inputInMeter = inputValue / 1.094
+        case "miles":
+            inputInMeter = inputValue * 1609
+        default:
+            inputInMeter = 0
+        }
+        
+        switch outputUnit {
+        case "m":
+            return inputInMeter
+        case "km":
+            return inputInMeter / 1000
+        case "feet":
+            return inputInMeter * 3.281
+        case "yards":
+            return inputInMeter * 1.094
+        case "miles":
+            return inputInMeter / 1609
+        default:
+            return 0
+        }
+    }
+    
+    func convertTemperature(_ inputValue: Double, from inputUnit: String, to outputUnit: String) -> Double {
+        0
+    }
+    
+    func convertTime(_ inputValue: Double, from inputUnit: String, to outputUnit: String) -> Double {
+        0
+    }
+    
+    func convertVolume(_ inputValue: Double, from inputUnit: String, to outputUnit: String) -> Double {
         0
     }
     
@@ -29,12 +86,11 @@ struct ContentView: View {
         case "Time":
             ["second", "minute", "hour", "day"]
         case "Volume":
-            ["mg", "g", "kg"]
+            ["mg", "g", "kg", "lbs"]
         default:
             [""]
         }
     }
-    
     
     var body: some View {
         NavigationStack {
